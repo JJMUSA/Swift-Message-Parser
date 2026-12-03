@@ -21,7 +21,8 @@ env = Environment(loader=FileSystemLoader('.'))
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
-
+# fitz.TOOLS.mupdf_display_errors(False)
+fitz.TOOLS.mupdf_display_warnings(False)
 def get_readable_summary(pdf_path):
     doc = fitz.open(pdf_path)
     doc_transactions = []
