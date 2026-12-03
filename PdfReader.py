@@ -21,7 +21,7 @@ env = Environment(loader=FileSystemLoader('.'))
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
-# fitz.TOOLS.mupdf_display_errors(False)
+fitz.TOOLS.mupdf_display_errors(False)
 fitz.TOOLS.mupdf_display_warnings(False)
 def get_readable_summary(pdf_path):
     doc = fitz.open(pdf_path)
@@ -199,7 +199,7 @@ def send_new_message():
     missing_files = list(set(inputfiles) - set(outputfiles))
     missing_files = [f for f in missing_files if f.lower().endswith('.pdf')]
 
-    # print(missing_files)
+    print(len(missing_files))
     new_files = []
     for file in missing_files:
         if file.endswith('.pdf'):
