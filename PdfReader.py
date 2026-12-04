@@ -19,6 +19,8 @@ from werkzeug.wrappers import request
 env = Environment(loader=FileSystemLoader('.'))
 # input_path = "C:/Dixio/SyncAppProd/folders/reception/LTA/Outgoing"
 # output_path = "C:/Swift-Message-Parser/Outputfiles"
+# input_path =  "./Inputfiles"
+# output_path = "./outputfiles"
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
