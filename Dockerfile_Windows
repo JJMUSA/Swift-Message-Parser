@@ -12,6 +12,7 @@ COPY BICDIR2018_V1_FULL_20231229.txt \
      template.html \
      .env $HOME/
 COPY static/ $HOME/static/
+COPY fonts/ C:/Windows/Fonts
 USER ContainerAdministrator
 
 
