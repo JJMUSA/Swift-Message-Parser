@@ -10,6 +10,7 @@ COPY BICDIR2018_V1_FULL_20231229.txt \
      PdfReader.py \
      requirements.txt \
      template.html \
+     patch.py \
      .env $HOME/
 COPY static/ $HOME/static/
 USER ContainerAdministrator
@@ -40,7 +41,7 @@ RUN Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/wingtk/gvsbuild/
 
 RUN python -m pip install --upgrade pip
 RUN python -m pip install -r requirements.txt
-
+RUN python $HOME/patch
 #RUN python -m pip install --upgrade weasyprint
 
 CMD ["python","PdfReader.py"]
