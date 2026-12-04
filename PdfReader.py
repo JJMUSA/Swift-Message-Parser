@@ -7,6 +7,7 @@ import requests
 from mail import send_email
 from bs4 import BeautifulSoup
 import os
+os.environ["TZ"] = "UTC"
 from apscheduler.schedulers.background import BackgroundScheduler
 import sqlite3
 # import smbclient
