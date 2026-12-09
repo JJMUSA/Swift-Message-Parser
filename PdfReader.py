@@ -19,8 +19,6 @@ from werkzeug.wrappers import request
 env = Environment(loader=FileSystemLoader('.'))
 # input_path = "C:/Dixio/SyncAppProd/folders/reception/LTA/Outgoing"
 # output_path = "C:/Swift-Message-Parser/Outputfiles"
-# input_path =  "./Inputfiles"
-# output_path = "./outputfiles"
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
@@ -187,6 +185,7 @@ def generate_html(mx_data, file):
                'GenerationDate': datetime.now().strftime(("%d %b %Y, %I:%M %p"))}
 
     html = template.render(context)
+    # print(html)
     HTML(string=html, base_url= '.').write_pdf(f"{output_path}/{file}")
     return file
     # template.render(context)
@@ -205,35 +204,38 @@ def send_new_message():
     print(len(missing_files))
     new_files = []
     for file in missing_files:
+        print(file)
         if file.endswith('.pdf'):
             if identify_swift_type(f"{input_path}/{file}") == "MX":
                 transactions = get_readable_summary(f"{input_path}/{file}")
                 for transaction in transactions:
+                    # print(transaction[:3])
                     file_name = generate_html(transaction, file.strip('.pdf') +f"_{transaction['header']['message_id']}.pdf")
                     
                     new_files.append(file_name)
             else:
                 pass
+    print(len(missing_files))
     if len(new_files) > 0:
         # send_new_message(new_files)
         with open('./email_template.html', 'r', encoding='latin1') as f:
             email_html = f.read()
         send_email(recipients=[
             'jmusa@bidc-ebid.org',
-            # 'acamara@bidc-ebid.org',
-            # 'alawal@bidc-ebid.org',
-            # 'ATALL@bidc-ebid.org',
-            # 'EKOFFI@bidc-ebid.org',
-            # 'jatchatin@bidc-ebid.org',
-            # 'LGNANSOUNOU@bidc-ebid.org',
-            # 'lhoueton@bidc-ebid.org',
-            # 'PTAKOUGNADI@bidc-ebid.org',
-            # 'SVANDERPUYE@bidc-ebid.org',
-            # 'EOMIJIE@bidc-ebid.org',
-            # 'aouattara@bidc-ebid.org',
-            # 'YDETE@bidc-ebid.org',
-            # 'AAMANKWAH@bidc-ebid.org',
-            # 'forimoloye@bidc-ebid.org'
+            'acamara@bidc-ebid.org',
+            'alawal@bidc-ebid.org',
+            'ATALL@bidc-ebid.org',
+            'EKOFFI@bidc-ebid.org',
+            'jatchatin@bidc-ebid.org',
+            'LGNANSOUNOU@bidc-ebid.org',
+            'lhoueton@bidc-ebid.org',
+            'PTAKOUGNADI@bidc-ebid.org',
+            'SVANDERPUYE@bidc-ebid.org',
+            'EOMIJIE@bidc-ebid.org',
+            'aouattara@bidc-ebid.org',
+            'YDETE@bidc-ebid.org',
+            'AAMANKWAH@bidc-ebid.org',
+            'forimoloye@bidc-ebid.org'
         ],
             cc=[],
             subject="New LTA Message Received",
@@ -259,7 +261,7 @@ if __name__ == "__main__":
     scheduler.add_job(send_new_message, 'interval', minutes=5)
     scheduler.start()
 
-    try:    
+    try:
         while True:
             pass
     except (KeyboardInterrupt, SystemExit):
