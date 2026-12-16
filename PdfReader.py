@@ -19,6 +19,9 @@ from werkzeug.wrappers import request
 env = Environment(loader=FileSystemLoader('.'))
 # input_path = "C:/Dixio/SyncAppProd/folders/reception/LTA/Outgoing"
 # output_path = "C:/Swift-Message-Parser/Outputfiles"
+
+# input_path = "C:/Users/DTIOM/Downloads/Outgoing/Outgoing"
+# output_path = "C:/Users/DTIOM/OneDrive - ECOWAS Bank for Investment and Development (EBID)/Work/2026/IT Projects/Swift Message Parser/Outputfiles/Outputfiles-Copie"
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
@@ -104,8 +107,10 @@ def get_readable_summary(pdf_path):
             bic = get_bic(bic)
 
             acc_number_match = re.search(r'<CdtrAcct[^>]*>(.*)</CdtrAcct>', block, re.IGNORECASE)
-            acc_number = find_tag_content('Id', acc_number_match.group(1)) if acc_number_match else None
-            acc_number.replace(' ', '')
+            acc_number = None
+            if acc_number:
+                acc_number = find_tag_content('Id', acc_number_match.group(1))
+                acc_number.replace(' ', '')
 
             # Account Info
             iban = find_tag_content('IBAN', block)
@@ -201,7 +206,9 @@ def send_new_message():
     missing_files = list(set(inputfiles) - set(outputfiles))
     missing_files = [f for f in missing_files if f.lower().endswith('.pdf')]
 
-    print(len(missing_files))
+    confirmed_nonMX = []
+    missing_files = list(set(missing_files) - set(confirmed_nonMX))
+
     new_files = []
     for file in missing_files:
         print(file)
@@ -214,7 +221,7 @@ def send_new_message():
                     
                     new_files.append(file_name)
             else:
-                pass
+                confirmed_nonMX.append(file)
     print(len(missing_files))
     if len(new_files) > 0:
         # send_new_message(new_files)
@@ -222,20 +229,20 @@ def send_new_message():
             email_html = f.read()
         send_email(recipients=[
             'jmusa@bidc-ebid.org',
-            'acamara@bidc-ebid.org',
-            'alawal@bidc-ebid.org',
-            'ATALL@bidc-ebid.org',
-            'EKOFFI@bidc-ebid.org',
-            'jatchatin@bidc-ebid.org',
-            'LGNANSOUNOU@bidc-ebid.org',
-            'lhoueton@bidc-ebid.org',
-            'PTAKOUGNADI@bidc-ebid.org',
-            'SVANDERPUYE@bidc-ebid.org',
-            'EOMIJIE@bidc-ebid.org',
-            'aouattara@bidc-ebid.org',
-            'YDETE@bidc-ebid.org',
-            'AAMANKWAH@bidc-ebid.org',
-            'forimoloye@bidc-ebid.org'
+            # 'acamara@bidc-ebid.org',
+            # 'alawal@bidc-ebid.org',
+            # 'ATALL@bidc-ebid.org',
+            # 'EKOFFI@bidc-ebid.org',
+            # 'jatchatin@bidc-ebid.org',
+            # 'LGNANSOUNOU@bidc-ebid.org',
+            # 'lhoueton@bidc-ebid.org',
+            # 'PTAKOUGNADI@bidc-ebid.org',
+            # 'SVANDERPUYE@bidc-ebid.org',
+            # 'EOMIJIE@bidc-ebid.org',
+            # 'aouattara@bidc-ebid.org',
+            # 'YDETE@bidc-ebid.org',
+            # 'AAMANKWAH@bidc-ebid.org',
+            # 'forimoloye@bidc-ebid.org'
         ],
             cc=[],
             subject="New LTA Message Received",
