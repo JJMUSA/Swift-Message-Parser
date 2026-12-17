@@ -10,18 +10,13 @@ import os
 os.environ["TZ"] = "UTC"
 from apscheduler.schedulers.background import BackgroundScheduler
 import sqlite3
-# import smbclient
-# from dotenv import load_dotenv
-# load_dotenv
-import db_init
-from werkzeug.wrappers import request
-# smbclient.Clientconfigure(env.get())
 env = Environment(loader=FileSystemLoader('.'))
 # input_path = "C:/Dixio/SyncAppProd/folders/reception/LTA/Outgoing"
 # output_path = "C:/Swift-Message-Parser/Outputfiles"
 
 # input_path = "C:/Users/DTIOM/Downloads/Outgoing/Outgoing"
 # output_path = "C:/Users/DTIOM/OneDrive - ECOWAS Bank for Investment and Development (EBID)/Work/2026/IT Projects/Swift Message Parser/Outputfiles/Outputfiles-Copie"
+
 input_path = "/inputfiles"
 output_path = "/outputfiles"
 
@@ -108,7 +103,7 @@ def get_readable_summary(pdf_path):
 
             acc_number_match = re.search(r'<CdtrAcct[^>]*>(.*)</CdtrAcct>', block, re.IGNORECASE)
             acc_number = None
-            if acc_number:
+            if acc_number_match:
                 acc_number = find_tag_content('Id', acc_number_match.group(1))
                 acc_number.replace(' ', '')
 
